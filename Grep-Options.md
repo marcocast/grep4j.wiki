@@ -26,20 +26,30 @@ From Grep4j 1.6.2 you can grep using the most common grep options. Here is the l
 
 Example
 
-``` import static org.grep4j.core.Grep4j.grep; import static org.grep4j.core.Grep4j.constantExpression; import static org.grep4j.core.fluent.Dictionary.on; import static org.grep4j.core.fluent.Dictionary.options; import static org.grep4j.core.fluent.Dictionary.option; import static org.grep4j.core.fluent.Dictionary.with; import static org.grep4j.core.options.Option.ignoreCase; import static org.grep4j.core.options.Option.extraLinesAfter; import static org.grep4j.core.options.Option.onlyMatching; import static org.grep4j.core.options.Option.excludeDirectoriesWhenRecursing; import static org.grep4j.core.options.Option.excludeFilesWhenRecursing; import static org.grep4j.core.options.Option.onlyFilesWhenRecursing; import static org.grep4j.core.options.Option.recursive;
+    import static org.grep4j.core.Grep4j.grep; import static org.grep4j.core.Grep4j.constantExpression; 
+    import static org.grep4j.core.fluent.Dictionary.on; import static org.grep4j.core.fluent.Dictionary.options; 
+    import static org.grep4j.core.fluent.Dictionary.option; import static org.grep4j.core.fluent.Dictionary.with; 
+    import static org.grep4j.core.options.Option.ignoreCase; 
+    import static org.grep4j.core.options.Option.extraLinesAfter; 
+    import static org.grep4j.core.options.Option.onlyMatching; 
+    import static org.grep4j.core.options.Option.excludeDirectoriesWhenRecursing; 
+    import static org.grep4j.core.options.Option.excludeFilesWhenRecursing; 
+    import static org.grep4j.core.options.Option.onlyFilesWhenRecursing; 
+    import static org.grep4j.core.options.Option.recursive;
 
-... //Single option GrepResults results = grep(constantExpression("Marco"), on(localProfile()), 
-with(option(extraLinesAfter(20))));
+    //Single option 
+    GrepResults results = grep(constantExpression("Marco"), on(localProfile()), with(option(extraLinesAfter(20))));
 
-assertThat(results.totalLines(), is(1));
+    assertThat(results.totalLines(), is(1));
 
-//Multiple options GrepResults results = grep(constantExpression("mArCo"), on(localProfile()), 
-with( options( onlyMatching(), ignoreCase() ) ) );
+    //Multiple options 
+    GrepResults results = grep(constantExpression("mArCo"), on(localProfile()), with( options( onlyMatching(),ignoreCase()   ) );
 
-assertThat(results.toString(), is("Marco"));
+    assertThat(results.toString(), is("Marco"));
 
-//Recursive options Profile remoteJBossFolder = ProfileBuilder.newBuilder() .name("a remote folder") .filePath("/opt/ops/logs/jboss") .onRemotehost("172.xx.xx.xx") .credentials("user", "password") .build();
+    //Recursive options
+    Profile remoteJBossFolder = ProfileBuilder.newBuilder() .name("a remote folder") .filePath("/opt/ops/logs/jboss") .onRemotehost("172.xx.xx.xx") .credentials("user", "password") .build();
 
-GrepResults results = grep(regularExpression(PATTERN), on(remoteJBossFolder), with( options( recursive(), onlyFilesWhenRecursing("server.log*"), excludeDirectoriesWhenRecursing("-gui"), excludeFilesWhenRecursing(".2013-03-0*") ) ) );
+    GrepResults results = grep(regularExpression(PATTERN), on(remoteJBossFolder), with( options( recursive(),    onlyFilesWhenRecursing("server.log*"), excludeDirectoriesWhenRecursing("-gui"), excludeFilesWhenRecursing(".2013-03-0*") ) ) );
 
-assertThat(results.totalLines(), is(10));
+    assertThat(results.totalLines(), is(10));
