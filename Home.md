@@ -139,6 +139,7 @@ In the case you need a more dynamic way to search in a file, Grep4j supports reg
 ####Grep with lines after, before or both
 
 If you need to include more lines in your grep result:
+
     import static org.grep4j.core.Grep4j.grep; 
     import static org.grep4j.core.Grep4j.constantExpression; 
     import static org.grep4j.core.options.Option.extraLinesAfter; 
