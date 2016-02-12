@@ -6,6 +6,6 @@ At the moment we support Windows to remote Windows operations only through SSH s
 
 * Windows to Unix or local Windows operations work just fine if you run the software via the bash console.
 
-see the following IBM post if you want to dig more into portability issue.
+see the following [IBM post](https://code.google.com/archive/p/grep4j/wikis/WindowSupport.wiki) if you want to dig more into portability issue.
 
 If you run a virtual Linux machine on your Windows you will not have problems.
