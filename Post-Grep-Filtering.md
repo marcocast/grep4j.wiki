@@ -49,7 +49,8 @@ now, with one single grep you can collect all the information you need:
         System.out.println(singleResult); 
     }
 
-    //This will filter only the Andrea result in order to print only when we stored Andrea changes successfully for    (GrepResult singleResult : results.filterBy(constantExpression("Andrea")).filterBy(constantExpression("stored successfully"))) { 
+    //This will filter only the Andrea result in order to print only when we stored Andrea changes successfully for
+    (GrepResult singleResult : results.filterBy(constantExpression("Andrea")).filterBy(constantExpression("stored successfully"))) { 
         System.out.println(singleResult.totalLines()); 
         System.out.println(singleResult); 
     }
