@@ -87,15 +87,18 @@ Consumer 3 runs on consumer3Server(172.1.1.5)
 #####Logs
 
 When a User is created in the GUI:
+
     2012-05-30 08:48:49,885 INFO [org.app.Sender] (main) User Marco id:12345 sent to distribution server
 
 When the distributionServer receives the message:
+
     2012-05-30 08:48:50 INFO [org.dist.AnMDB] (main) User Marco id:12345 received
     2012-05-30 08:48:51 INFO [org.dist.Distributor] (main) User Marco id:12345 sent to Consumer one
     2012-05-30 08:48:51 INFO [org.dist.Distributor] (main) User Marco id:12345 sent to Consumer two
     2012-05-30 08:48:51 INFO [org.dist.Distributor] (main) User Marco id:12345 sent to Consumer three
 
 When each consumer receives the message:
+
     2012-05-30 08:48:52 INFO [org.consumer.AnMDB] (main) User Marco id:12345 received
     2012-05-30 08:48:53 INFO [org.consumer.UserDAO] (main) User Marco id:12345 stored successfully
 
