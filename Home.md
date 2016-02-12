@@ -152,10 +152,22 @@ If you need to include more lines in your grep result:
 
     GrepResults results = grep(constantExpression("string-to-search"), on(profile), with(options(extraLinesBefore(100), extraLinesAfter(100)))); System.out.println("Total lines found : " + results.totalLines()); System.out.println("Total lines found : " + results.filterBy("another expression within 100 lines before and 100 after").totalLines()); ```
 
-See all the Grep options available in the Grep4j Options page
+See all the Grep options available in the [Grep4j Options page](https://github.com/marcocast/grep4j/wiki/Grep-Options)
 
-Fluent mirror methods
+####Fluent mirror methods
 
-In Grep4j we are focused on the readability of the code. Because of this we introduced a fluent Dictionary class(org.grep4j.core.fluent.Dictionary) which contains only fluent mirror methods to be used in order to improve the readability of your code. A fluent mirror method is a simple static method returning the same object passed. For example: public static <T> T executing(T type) { return type; } and you can use this method as follows: ``` import static org.grep4j.core.Grep4j.grep; import static org.grep4j.core.Grep4j.constantExpression; import static org.grep4j.core.fluent.Dictionary.on; import static org.grep4j.core.fluent.Dictionary.executing; import static org.grep4j.core.fluent.Dictionary.with; ...
+In Grep4j we are focused on the readability of the code. Because of this we introduced a fluent Dictionary 
 
-assertThat(executing(grep(with(constantExpression("Marco")), on(profile))).totalLines(), is(1));
+    class(org.grep4j.core.fluent.Dictionary) 
+
+which contains only fluent mirror methods to be used in order to improve the readability of your code. 
+A fluent mirror method is a simple static method returning the same object passed. For example: public static <T> T executing(T type) { return type; } and you can use this method as follows: 
+
+    import static org.grep4j.core.Grep4j.grep; 
+    import static org.grep4j.core.Grep4j.constantExpression; 
+    import static org.grep4j.core.fluent.Dictionary.on; 
+    import static org.grep4j.core.fluent.Dictionary.executing; 
+    import static org.grep4j.core.fluent.Dictionary.with; 
+    ...
+
+    assertThat(executing(grep(with(constantExpression("Marco")), on(profile))).totalLines(), is(1));
