@@ -131,17 +131,26 @@ In the case you need a more dynamic way to search in a file, Grep4j supports reg
     import static org.grep4j.core.Grep4j.regularExpression; 
     import static org.grep4j.core.fluent.Dictionary.on; import static org.grep4j.core.fluent.Dictionary.executing; ...
 
-assertThat(executing(grep(regularExpression("Marco(.*)stored"), on(profile))).totalLines(), is(1)); ```
+    assertThat(executing(grep(regularExpression("Marco(.*)stored"), on(profile))).totalLines(), is(1)); ```
 
-Grep with lines after, before or both
+####Grep with lines after, before or both
 
-If you need to include more lines in your grep result: ``` import static org.grep4j.core.Grep4j.grep; import static org.grep4j.core.Grep4j.constantExpression; import static org.grep4j.core.options.Option.extraLinesAfter; import static org.grep4j.core.options.Option.extraLinesBefore; import static org.grep4j.core.fluent.Dictionary.on; import static org.grep4j.core.fluent.Dictionary.with; import static org.grep4j.core.fluent.Dictionary.option; import static org.grep4j.core.fluent.Dictionary.options; ...
+If you need to include more lines in your grep result:
+    import static org.grep4j.core.Grep4j.grep; 
+    import static org.grep4j.core.Grep4j.constantExpression; 
+    import static org.grep4j.core.options.Option.extraLinesAfter; 
+    import static org.grep4j.core.options.Option.extraLinesBefore; 
+    import static org.grep4j.core.fluent.Dictionary.on; 
+    import static org.grep4j.core.fluent.Dictionary.with; 
+    import static org.grep4j.core.fluent.Dictionary.option; 
+    import static org.grep4j.core.fluent.Dictionary.options; 
+    ...
 
-GrepResults results = grep(constantExpression("string-to-search"), on(profile), with(option(extraLinesAfter(100)))); System.out.println("Total lines found : " + results.totalLines()); System.out.println("Total lines found : " + results.filterBy("another expression within 100 lines after").totalLines());
+    GrepResults results = grep(constantExpression("string-to-search"), on(profile), with(option(extraLinesAfter(100))));   System.out.println("Total lines found : " + results.totalLines()); System.out.println("Total lines found : " +   results.filterBy("another expression within 100 lines after").totalLines());
 
-GrepResults results = grep(constantExpression("string-to-search"), on(profile), with(option(extraLinesBefore(100)))); System.out.println("Total lines found : " + results.totalLines()); System.out.println("Total lines found : " + results.filterBy("another expression within 100 lines before").totalLines());
+    GrepResults results = grep(constantExpression("string-to-search"), on(profile), with(option(extraLinesBefore(100)))); System.out.println("Total lines found : " + results.totalLines()); System.out.println("Total lines found : " + results.filterBy("another expression within 100 lines before").totalLines());
 
-GrepResults results = grep(constantExpression("string-to-search"), on(profile), with(options(extraLinesBefore(100), extraLinesAfter(100)))); System.out.println("Total lines found : " + results.totalLines()); System.out.println("Total lines found : " + results.filterBy("another expression within 100 lines before and 100 after").totalLines()); ```
+    GrepResults results = grep(constantExpression("string-to-search"), on(profile), with(options(extraLinesBefore(100), extraLinesAfter(100)))); System.out.println("Total lines found : " + results.totalLines()); System.out.println("Total lines found : " + results.filterBy("another expression within 100 lines before and 100 after").totalLines()); ```
 
 See all the Grep options available in the Grep4j Options page
 
