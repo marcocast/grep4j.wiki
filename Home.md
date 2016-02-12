@@ -87,40 +87,49 @@ Consumer 3 runs on consumer3Server(172.1.1.5)
 #####Logs
 
 When a User is created in the GUI:
-2012-05-30 08:48:49,885 INFO [org.app.Sender] (main) User Marco id:12345 sent to distribution server
-When the distributionServer receives the message:
-2012-05-30 08:48:50 INFO [org.dist.AnMDB] (main) User Marco id:12345 received
-2012-05-30 08:48:51 INFO [org.dist.Distributor] (main) User Marco id:12345 sent to Consumer one
-2012-05-30 08:48:51 INFO [org.dist.Distributor] (main) User Marco id:12345 sent to Consumer two
-2012-05-30 08:48:51 INFO [org.dist.Distributor] (main) User Marco id:12345 sent to Consumer three
-When each consumer receives the message:
-2012-05-30 08:48:52 INFO [org.consumer.AnMDB] (main) User Marco id:12345 received
-2012-05-30 08:48:53 INFO [org.consumer.UserDAO] (main) User Marco id:12345 stored successfully
-Problem
+    2012-05-30 08:48:49,885 INFO [org.app.Sender] (main) User Marco id:12345 sent to distribution server
 
+When the distributionServer receives the message:
+    2012-05-30 08:48:50 INFO [org.dist.AnMDB] (main) User Marco id:12345 received
+    2012-05-30 08:48:51 INFO [org.dist.Distributor] (main) User Marco id:12345 sent to Consumer one
+    2012-05-30 08:48:51 INFO [org.dist.Distributor] (main) User Marco id:12345 sent to Consumer two
+    2012-05-30 08:48:51 INFO [org.dist.Distributor] (main) User Marco id:12345 sent to Consumer three
+
+When each consumer receives the message:
+    2012-05-30 08:48:52 INFO [org.consumer.AnMDB] (main) User Marco id:12345 received
+    2012-05-30 08:48:53 INFO [org.consumer.UserDAO] (main) User Marco id:12345 stored successfully
+
+Problem
 You want to test that the creation of the User with id 12345 goes correctly through all the steps in the system reaching all the consumers.
 
 Solution with Grep4j
 
-``` import static org.grep4j.core.Grep4j.grep; import static org.grep4j.core.Grep4j.constantExpression; import static org.grep4j.core.fluent.Dictionary.on; import static org.grep4j.core.fluent.Dictionary.executing; ...
+    import static org.grep4j.core.Grep4j.grep; 
+    import static org.grep4j.core.Grep4j.constantExpression; 
+    import static org.grep4j.core.fluent.Dictionary.on; 
+    import static org.grep4j.core.fluent.Dictionary.executing; 
+    ...
 
-Profile guiProfile = create the Profile for your guiServer Profile distributionProfile = create the Profile for your distributionServer List consumersProfiles = create the Profiles for your 3 consumers
+    Profile guiProfile = create the Profile for your guiServer Profile distributionProfile = create the Profile for your  distributionServer List consumersProfiles = create the Profiles for your 3 consumers
 
-//Assert that the GUI has sent the create message to the distribution server: assertThat(executing(grep(constantExpression("12345 sent to distribution server"), on(guiProfile))).totalLines(), is(1));
+    //Assert that the GUI has sent the create message to the distribution server:     assertThat(executing(grep(constantExpression("12345 sent to distribution server"), on(guiProfile))).totalLines(), is(1));
 
-//Assert that the distribution application received the message: assertThat(executing(grep(constantExpression("User Marco id:12345 received"), on(distributionProfile))).totalLines(), is(1));
+    //Assert that the distribution application received the message: assertThat(executing(grep(constantExpression("User Marco id:12345 received"), on(distributionProfile))).totalLines(), is(1));
 
-//Assert that the distribution application distributed the message to all the 3 consumers: assertThat(executing(grep(constantExpression("User Marco id:12345 sent to Consumer"), on(distributionProfile))).totalLines(), is(3));
+    //Assert that the distribution application distributed the message to all the 3 consumers:   assertThat(executing(grep(constantExpression("User Marco id:12345 sent to Consumer"), on(distributionProfile))).totalLines(), is(3));
 
-//Assert that all the 3 consumers received the message: assertThat(executing(grep(constantExpression("User Marco id:12345 received"), on(consumersProfiles))).totalLines(), is(3));
+    //Assert that all the 3 consumers received the message: assertThat(executing(grep(constantExpression("User Marco id:12345 received"), on(consumersProfiles))).totalLines(), is(3));
 
-//Assert that all the 3 consumers save the user correctly: assertThat(executing(grep(constantExpression("User Marco id:12345 stored sucessfully"), on(consumersProfiles))).totalLines(), is(3));
+    //Assert that all the 3 consumers save the user correctly: assertThat(executing(grep(constantExpression("User Marco id:12345 stored sucessfully"), on(consumersProfiles))).totalLines(), is(3));
 
-```
 
-Regex support
+####Regex support
 
-In the case you need a more dynamic way to search in a file, Grep4j supports regex: ``` import static org.grep4j.core.Grep4j.grep; import static org.grep4j.core.Grep4j.regularExpression; import static org.grep4j.core.fluent.Dictionary.on; import static org.grep4j.core.fluent.Dictionary.executing; ...
+In the case you need a more dynamic way to search in a file, Grep4j supports regex: 
+
+    import static org.grep4j.core.Grep4j.grep; 
+    import static org.grep4j.core.Grep4j.regularExpression; 
+    import static org.grep4j.core.fluent.Dictionary.on; import static org.grep4j.core.fluent.Dictionary.executing; ...
 
 assertThat(executing(grep(regularExpression("Marco(.*)stored"), on(profile))).totalLines(), is(1)); ```
 
