@@ -2,7 +2,7 @@
 
 Grep4j is a simple API made to centralise and facilitate the search of expressions within remote or local files, in Unix environments. For Windows support click here
 
-Maven
+###Maven
 
 <dependency> <groupId>com.googlecode.grep4j</groupId> <artifactId>grep4j</artifactId> <version>1.8.7</version> </dependency>
 
