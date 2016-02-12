@@ -156,12 +156,10 @@ See all the Grep options available in the [Grep4j Options page](https://github.c
 
 ####Fluent mirror methods
 
-In Grep4j we are focused on the readability of the code. Because of this we introduced a fluent Dictionary 
-
-    class(org.grep4j.core.fluent.Dictionary) 
-
-which contains only fluent mirror methods to be used in order to improve the readability of your code. 
-A fluent mirror method is a simple static method returning the same object passed. For example: public static <T> T executing(T type) { return type; } and you can use this method as follows: 
+In Grep4j we are focused on the readability of the code. 
+Because of this we introduced a fluent Dictionary   class(org.grep4j.core.fluent.Dictionary) which contains only fluent mirror methods to be used in order to improve the readability of your code. 
+A fluent mirror method is a simple static method returning the same object passed. 
+For example: public static <T> T executing(T type) { return type; } and you can use this method as follows: 
 
     import static org.grep4j.core.Grep4j.grep; 
     import static org.grep4j.core.Grep4j.constantExpression; 
