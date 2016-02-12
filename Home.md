@@ -12,61 +12,79 @@ Grep4j is a simple API made to centralise and facilitate the search of expressio
 
 In grep4j a profile is the grep target context. The profile contains information such as the name of the file, the path of the file to grep and the host and the credentials to connect to either local or remote machine. ```
 
-Profile remoteProfile = ProfileBuilder.newBuilder() .name("Remote server log") .filePath("/opt/log/server.log") .onRemotehost("172.xx.xx.xx") .credentials("user", "password") .build();
+    Profile remoteProfile = ProfileBuilder.newBuilder().name("Remote server log").filePath("/opt/log/server.log").onRemotehost("172.xx.xx.xx").credentials("user", "password").build();
 
-Profile localProfile = ProfileBuilder.newBuilder() .name("Local server log") .filePath("/opt/log/server.log") .onLocalhost() .build();
+    Profile localProfile = ProfileBuilder.newBuilder().name("Local server log").filePath("/opt/log/server.log").onLocalhost().build();
 
-Profile remoteProfileWithPublicKey = ProfileBuilder.newBuilder() .name("Another remote server log") .filePath("/path/to/file/filename.txt") .onRemotehost("172.x.x.x") .userAuthPrivateKeyLocation("/home/user/.ssh/id_dsa") .withUser("user") .build();
+    Profile remoteProfileWithPublicKey = ProfileBuilder.newBuilder().name("Another remote server log").filePath("/path/to/file/filename.txt").onRemotehost("172.x.x.x").userAuthPrivateKeyLocation("/home/user/.ssh/id_dsa").withUser("user").build();
 
-```
 
-Using Grep4j to grep local or remote files
+####Using Grep4j to grep local or remote files
 
-You can use Grep4j to obtain grep information across multiple local/remote files in an easy and fluent way: ``` import static org.grep4j.core.Grep4j.grep; import static org.grep4j.core.Grep4j.constantExpression; import static org.grep4j.core.fluent.Dictionary.on; ...
+You can use Grep4j to obtain grep information across multiple local/remote files in an easy and fluent way: 
+    import static org.grep4j.core.Grep4j.grep; 
+    import static org.grep4j.core.Grep4j.constantExpression; 
+    import static org.grep4j.core.fluent.Dictionary.on; 
+    ...
 
-//Obtaining the global result GrepResults results = grep(constantExpression("Expression_to_grep"), on(remoteProfile,localProfile)); System.out.println("Grep results : " + results); System.out.println("Total lines found : " + results.totalLines()); System.out.println("Total Execution Time : " + results.getExecutionTime());
+    //Obtaining the global result 
+    GrepResults results = grep(constantExpression("Expression_to_grep"), on(remoteProfile,localProfile));     System.out.println("Grep results : " + results); System.out.println("Total lines found : " + results.totalLines());    System.out.println("Total Execution Time : " + results.getExecutionTime());
 
-//processing the single grep result for each profile for (GrepResult singleResult : results) { 
-System.out.println(singleResult.getProfileName()); 
-System.out.println(singleResult.getFileName()); 
-System.out.println(singleResult.getExecutionTime()); System.out.println(singleResult); } ```
+    //processing the single grep result for each profile for 
+    (GrepResult singleResult : results) { 
+        System.out.println(singleResult.getProfileName()); 
+        System.out.println(singleResult.getFileName()); 
+        System.out.println(singleResult.getExecutionTime()); System.out.println(singleResult); 
+    }
 
-Using Grep4j in your tests
+####Using Grep4j in your tests
 
 You can use Grep4j to make your acceptance/integration tests more fluent and easy.
 
 Let's say you need to test that after starting your network of servers, no errors or exceptions will be found in the log:
 
-``` import static org.grep4j.core.Grep4j.grep; import static org.grep4j.core.Grep4j.constantExpression; import static org.grep4j.core.fluent.Dictionary.on; import static org.grep4j.core.fluent.Dictionary.executing; ...
+    import static org.grep4j.core.Grep4j.grep; 
+    import static org.grep4j.core.Grep4j.constantExpression; 
+    import static org.grep4j.core.fluent.Dictionary.on; 
+    import static org.grep4j.core.fluent.Dictionary.executing; 
+    ...
 
-assertThat(executing(grep(constantExpression("ERROR"), on(profile1,profile2))).totalLines(), is(0)); assertThat(executing(grep(constantExpression("Exception"), on(profile1,profile2))).totalLines(), is(0));
+    assertThat(executing(grep(constantExpression("ERROR"), on(profile1,profile2))).totalLines(), is(0));      assertThat(executing(grep(constantExpression("Exception"), on(profile1,profile2))).totalLines(), is(0));
 
-```
 
 Here you want to check that a particular init method was triggered:
 
-``` import static org.grep4j.core.Grep4j.grep; import static org.grep4j.core.Grep4j.constantExpression; import static org.grep4j.core.fluent.Dictionary.on; import static org.grep4j.core.fluent.Dictionary.executing; ...
+    import static org.grep4j.core.Grep4j.grep; 
+    import static org.grep4j.core.Grep4j.constantExpression; 
+    import static org.grep4j.core.fluent.Dictionary.on; 
+    import static org.grep4j.core.fluent.Dictionary.executing; 
+    ...
 
-assertThat(executing(grep(constantExpression("Init resources ended succesfully"), on(aProfile))).totalLines(), is(1)); ```
+    assertThat(executing(grep(constantExpression("Init resources ended succesfully"), on(aProfile))).totalLines(), is(1)); 
 
 Or you want to check that the flow of data is passing correctly through a group of specified servers:
 
-``` import static org.grep4j.core.Grep4j.grep; import static org.grep4j.core.Grep4j.constantExpression; import static org.grep4j.core.fluent.Dictionary.on; import static org.grep4j.core.fluent.Dictionary.executing; ...
+    import static org.grep4j.core.Grep4j.grep; 
+    import static org.grep4j.core.Grep4j.constantExpression;  
+    import static org.grep4j.core.fluent.Dictionary.on; 
+    import static org.grep4j.core.fluent.Dictionary.executing; 
+    ...
 
-assertThat(executing(grep(constantExpression("Message 1234 received"), on(profiles))).totalLines(), is(1)); ```
+    assertThat(executing(grep(constantExpression("Message 1234 received"), on(profiles))).totalLines(), is(1)); ```
 
-Testing distributed applications
+####Testing distributed applications
 
 It's often the case that an application is distributed across different remote machines. This to promote scalability, performance, etc. The problem with distributed technology is that it's hard to cover the application with end to end acceptance and integration tests. Example:
 
-Context
+#####Context
 
 The GUI runs in the guiServer(172.1.1.1);
 The distribution system runs on distributionServer(172.1.1.2);
 Consumer 1 runs on consumer1Server(172.1.1.3)
 Consumer 2 runs on consumer2Server(172.1.1.4)
 Consumer 3 runs on consumer3Server(172.1.1.5)
-Logs
+
+#####Logs
 
 When a User is created in the GUI:
 2012-05-30 08:48:49,885 INFO [org.app.Sender] (main) User Marco id:12345 sent to distribution server
