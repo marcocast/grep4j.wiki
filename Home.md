@@ -79,9 +79,13 @@ It's often the case that an application is distributed across different remote m
 #####Context
 
 The GUI runs in the guiServer(172.1.1.1);
+
 The distribution system runs on distributionServer(172.1.1.2);
+
 Consumer 1 runs on consumer1Server(172.1.1.3)
+
 Consumer 2 runs on consumer2Server(172.1.1.4)
+
 Consumer 3 runs on consumer3Server(172.1.1.5)
 
 #####Logs
