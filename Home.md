@@ -4,11 +4,11 @@ Grep4j is a simple API made to centralise and facilitate the search of expressio
 
 ###Maven
 
-<dependency> <groupId>com.googlecode.grep4j</groupId> <artifactId>grep4j</artifactId> <version>1.8.7</version> </dependency>
+    <dependency> <groupId>com.googlecode.grep4j</groupId> <artifactId>grep4j</artifactId> <version>1.8.7</version>   </dependency>
 
-Usage
+###Usage
 
-Profile
+####Profile
 
 In grep4j a profile is the grep target context. The profile contains information such as the name of the file, the path of the file to grep and the host and the credentials to connect to either local or remote machine. ```
 
