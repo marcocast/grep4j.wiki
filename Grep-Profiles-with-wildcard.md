@@ -18,6 +18,14 @@ When grepping on a Profile with a wildcard, Grep4j will run an LS command first.
 
 
 The output of this will be something like: 
-    /opt/jboss/server/default/log/server.log.2012-07-01 /opt/jboss/server/default/log/server.log.2012-07-02     /opt/jboss/server/default/log/server.log.2012-07-03 /opt/jboss/server/default/log/server.log.2012-07-04    /opt/jboss/server/default/log/server.log.2012-07-05 /opt/jboss/server/default/log/server.log.2012-07-06     /opt/jboss/server/default/log/server.log.2012-07-10 /opt/jboss/server/default/log/server.log
+
+    /opt/jboss/server/default/log/server.log.2012-07-01 
+    /opt/jboss/server/default/log/server.log.2012-07-02        
+    /opt/jboss/server/default/log/server.log.2012-07-03 
+    /opt/jboss/server/default/log/server.log.2012-07-04    
+    /opt/jboss/server/default/log/server.log.2012-07-05 
+    /opt/jboss/server/default/log/server.log.2012-07-06     
+    /opt/jboss/server/default/log/server.log.2012-07-10 
+    /opt/jboss/server/default/log/server.log
 
 All will be done in separated threads.
